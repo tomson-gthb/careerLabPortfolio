@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomson Elibariki Julius — ISE Professional Portfolio</title>
+  <style>
+    /* ==========================================================================
+       Classic Academic GitHub Pages Theme (Modeled after Y. Daniel Liang)
+       Clean white canvas (#FFFFFF), deep navy (#000080 / #003399), slate-blue
+       folder tabs (#3B6291), warm gold (#E6B800) active bar & framed cards,
+       plus automatic full-portfolio Print-to-PDF expansion for Brightspace.
+       ========================================================================== */
+    :root {
+      --bg-page: #ffffff;
+      --text-main: #111111;
+      --text-muted: #444444;
+      --navy-heading: #000080;
+      --royal-link: #003399;
+      --royal-hover: #001a66;
+      --tab-inactive: #3b6291;
+      --tab-inactive-hover: #2d4d73;
+      --gold-primary: #e6b800;
+      --gold-dark: #cca300;
+      --gold-tint: #fffdf5;
+      --border-subtle: #d0d7de;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       Top Header Block (Left Portrait + Centered Academic Identity)
+       ========================================================================== */
+    .site-header {
+      max-width: 1040px;
+      margin: 18px auto 12px auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .portrait-box {
+      width: 116px;
+      height: 136px;
+      flex-shrink: 0;
+      border: 1px solid #888888;
+      background-color: #f4f6f9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .portrait-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .header-identity {
+      flex: 1;
+      text-align: center;
+      padding-right: 116px; /* Balances left portrait width for optical centering */
+    }
+
+    .header-identity h1 {
+      margin: 0 0 4px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 23px;
+      font-weight: 700;
+      color: var(--navy-heading);
+      letter-spacing: -0.01em;
+    }
+
+    .header-identity .subtitle {
+      margin: 0 0 3px 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      color: var(--royal-link);
+      line-height: 1.4;
+    }
+
+    .header-links {
+      margin: 6px 0 0 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+    }
+
+    .header-links a {
+      color: var(--royal-link);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .header-links a:hover {
+      text-decoration: underline;
+      color: var(--royal-hover);
+    }
+
+    .header-links .sep {
+      margin: 0 8px;
+      color: #888888;
+    }
+
+    /* ==========================================================================
+       Horizontal Folder-Style Navigation Bar + Gold Divider Strip
+       ========================================================================== */
+    .nav-wrapper {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .nav-tabs {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background-color: var(--tab-inactive);
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      border-top-left-radius: 3px;
+      border-top-right-radius: 3px;
+    }
+
+    .tab-btn:hover {
+      background-color: var(--tab-inactive-hover);
+    }
+
+    .tab-btn.active {
+      background-color: var(--gold-primary);
+      color: #ffffff;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+    }
+
+    .gold-bar {
+      width: 100%;
+      height: 12px;
+      background-color: var(--gold-primary);
+      border-top: 1px solid var(--gold-dark);
+    }
+
+    /* Utility Action Strip (Print / PDF Export Helper) */
+    .utility-strip {
+      max-width: 840px;
+      margin: 14px auto 0 auto;
+      padding: 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .print-btn {
+      background-color: #ffffff;
+      color: var(--navy-heading);
+      border: 1px solid var(--tab-inactive);
+      padding: 5px 12px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border-radius: 2px;
+    }
+
+    .print-btn:hover {
+      background-color: #f0f4f8;
+    }
+
+    /* ==========================================================================
+       Main Content Container & Framed Gold Cards
+       ========================================================================== */
+    .main-container {
+      max-width: 840px;
+      margin: 18px auto 48px auto;
+      padding: 0 16px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-print-banner {
+      display: none; /* Only shown when printing full PDF archive */
+    }
+
+    .liang-card {
+      border: 1px solid var(--gold-primary);
+      background-color: #ffffff;
+      margin-bottom: 22px;
+    }
+
+    .liang-card-header {
+      background-color: var(--gold-primary);
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      padding: 5px 12px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    .liang-card-body {
+      padding: 16px 22px;
+    }
+
+    .liang-card-body p {
+      margin: 0 0 12px 0;
+    }
+
+    .liang-card-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    .liang-card-body ul,
+    .liang-card-body ol {
+      margin: 6px 0 12px 0;
+      padding-left: 22px;
+    }
+
+    .liang-card-body li {
+      margin-bottom: 6px;
+    }
+
+    .liang-card-body a {
+      color: var(--royal-link);
+      text-decoration: underline;
+    }
+
+    .liang-card-body a:hover {
+      color: var(--royal-hover);
+    }
+
+    /* Sub-headers inside cards (Academic blue bar style) */
+    .sub-bar {
+      background-color: #0000e6;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      margin: 16px 0 8px 0;
+    }
+
+    .sub-bar:first-child {
+      margin-top: 0;
+    }
+
+    /* ==========================================================================
+       Evidence Figures, Framed Images & 2x2 Certificate Grid
+       ========================================================================== */
+    .evidence-figure {
+      margin: 14px 0 4px 0;
+      border: 1px solid #cbd5e1;
+      background-color: #f8fafc;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .evidence-img-link {
+      display: block;
+      text-decoration: none;
+      cursor: zoom-in;
+    }
+
+    .evidence-img-link:hover img {
+      border-color: var(--royal-link);
+      box-shadow: 0 2px 6px rgba(0, 51, 153, 0.18);
+    }
+
+    .evidence-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      object-fit: contain;
+      background-color: #f9f9f9;
+      border: 1px solid #d0d7de;
+      margin: 0 auto;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .evidence-figure figcaption {
+      margin-top: 8px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.4;
+    }
+
+    .evidence-figure figcaption strong {
+      color: var(--navy-heading);
+    }
+
+    .evidence-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .evidence-grid-2x2 .evidence-figure {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .evidence-grid-2x2 .evidence-figure img {
+      max-height: 260px;
+    }
+
+    .missing-img-fallback {
+      display: none;
+      padding: 28px 14px;
+      background-color: #fffdf5;
+      border: 1px dashed #3b6291;
+      color: #000080;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      text-align: center;
+      line-height: 1.5;
+    }
+
+    /* Styled PDF Certificate Card inside 2x2 Grid */
+    .pdf-cert-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      padding: 16px 14px;
+      background-color: #ffffff;
+      border: 1px solid #d0d7de;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .pdf-cert-badge {
+      display: inline-block;
+      background-color: var(--navy-heading);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 3px 8px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .pdf-cert-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--navy-heading);
+      margin-bottom: 6px;
+    }
+
+    .pdf-cert-meta {
+      font-size: 12.5px;
+      color: #334155;
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .pdf-cert-btn {
+      display: inline-block;
+      background-color: var(--tab-inactive);
+      color: #ffffff !important;
+      text-decoration: none !important;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 2px;
+      margin: 2px;
+    }
+
+    .pdf-cert-btn:hover {
+      background-color: var(--tab-inactive-hover);
+    }
+
+    /* Expandable Technical Projects Card inside Section 6 Grid */
+    .projects-expand-card {
+      width: 100%;
+      background-color: #ffffff;
+      border: 1px solid #d0d7de;
+      text-align: left;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .projects-expand-summary {
+      list-style: none;
+      cursor: pointer;
+      background-color: var(--tab-inactive);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .projects-expand-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .projects-expand-summary:hover {
+      background-color: var(--tab-inactive-hover);
+    }
+
+    .projects-expand-indicator {
+      font-size: 11.5px;
+      background-color: var(--gold-primary);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 2px;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    .projects-expand-card[open] .projects-expand-indicator::after {
+      content: "Hide \25B2";
+    }
+
+    .projects-expand-card:not([open]) .projects-expand-indicator::after {
+      content: "Expand \25BC";
+    }
+
+    .projects-expand-body {
+      padding: 12px;
+      background-color: #ffffff;
+    }
+
+    .project-item {
+      padding: 8px 0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .project-item:first-child {
+      padding-top: 0;
+    }
+
+    .project-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .project-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-heading);
+      margin-bottom: 4px;
+    }
+
+    .project-item-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Unobtrusive Optional Placeholder Box */
+    .evidence-placeholder {
+      margin-top: 14px;
+      border: 1px dashed #3b6291;
+      background-color: #f8fafc;
+      padding: 10px 14px;
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .evidence-placeholder strong {
+      color: var(--navy-heading);
+    }
+
+    /* Key-Value Skill Grid */
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 4px;
+    }
+
+    .meta-table td {
+      padding: 6px 8px;
+      vertical-align: top;
+      border-bottom: 1px solid #eeeeee;
+    }
+
+    .meta-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .meta-label {
+      width: 185px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-heading);
+    }
+
+    /* Declaration Box Styling */
+    .declaration-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .signature-line {
+      margin-top: 14px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy-heading);
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: 840px;
+      margin: 24px auto;
+      padding: 12px 16px;
+      border-top: 2px solid var(--gold-primary);
+      text-align: center;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       Responsive Mobile Adjustments
+       ========================================================================== */
+    @media screen and (max-width: 720px) {
+      .site-header {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-identity {
+        padding-right: 0;
+      }
+      .nav-tabs {
+        gap: 4px;
+      }
+      .tab-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .liang-card-body {
+        padding: 14px 14px;
+      }
+      .evidence-grid-2x2 {
+        grid-template-columns: 1fr;
+      }
+      .meta-table, .meta-table tbody, .meta-table tr, .meta-table td {
+        display: block;
+        width: 100%;
+      }
+      .meta-label {
+        padding-bottom: 2px;
+      }
+    }
+
+    /* ==========================================================================
+       Print Stylesheet (Expands ALL 7 Sections for Brightspace PDF Archive)
+       ========================================================================== */
+    @media print {
+      body {
+        font-size: 10.5pt;
+        line-height: 1.45;
+        background: #ffffff !important;
+      }
+      .nav-tabs,
+      .utility-strip,
+      .evidence-placeholder {
+        display: none !important;
+      }
+      .gold-bar {
+        height: 6px;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .main-container {
+        max-width: 100%;
+        margin: 10px 0;
+        padding: 0 10px;
+      }
+      .tab-panel {
+        display: block !important;
+        margin-bottom: 20px;
+      }
+      .section-print-banner {
+        display: block !important;
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 13pt;
+        font-weight: 700;
+        color: var(--navy-heading);
+        border-bottom: 2px solid var(--navy-heading);
+        padding-bottom: 3px;
+        margin: 18px 0 10px 0;
+        page-break-after: avoid;
+      }
+      .liang-card {
+        border: 1px solid var(--gold-primary) !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 14px;
+      }
+      .evidence-grid-2x2 {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+      }
+      .evidence-figure {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .evidence-figure img {
+        max-height: 220px !important;
+        width: 100% !important;
+        object-fit: contain !important;
+      }
+      .pdf-cert-tile {
+        min-height: auto !important;
+        padding: 12px !important;
+      }
+      .projects-expand-summary,
+      .projects-expand-indicator {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .liang-card-header,
+      .sub-bar,
+      .pdf-cert-badge {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      a {
+        text-decoration: none;
+        color: var(--royal-link) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Academic Header Block -->
+  <header class="site-header">
+    <div class="portrait-box">
+      <img
+        src="my-imageHeadshot.png"
+        alt="Tomson Elibariki Julius"
+        onerror="this.onerror=null; this.src='https://placehold.co/116x136/f4f6f9/000080?text=Tomson+Julius';"
+      >
+    </div>
+
+    <div class="header-identity">
+      <h1>Tomson Elibariki Julius</h1>
+      <p class="subtitle">BSc/MSc in Immersive Software Engineering [LM173]</p>
+      <p class="subtitle">Department of Computer Science and Information Systems &bull; University of Limerick</p>
+      <p class="header-links">
+        <a href="https://www.linkedin.com/in/tomson-ise/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/tomson-gthb/" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span class="sep">|</span>
+        <a href="mailto:tomsonjulius2025@gmail.com">tomsonjulius2025@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="Tomson_Elibariki_Julius_CV.pdf" target="_blank" rel="noopener noreferrer">Technical CV (PDF)</a>
+      </p>
+    </div>
+  </header>
+
+  <!-- Horizontal Folder-Style Navigation Bar -->
+  <nav class="nav-wrapper" aria-label="Portfolio Sections">
+    <div class="nav-tabs" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="about">About Me</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="values">Values &amp; Identity</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="others">Learned from Others</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="industry">Industry Engagement</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="beyond">Beyond Classroom</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="development">Development</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="next">Next Steps</button>
+    </div>
+    <div class="gold-bar"></div>
+  </nav>
+
+  <!-- Utility Bar for Printing Full PDF Archive -->
+  <div class="utility-strip">
+    <span>CareersLab Professional Development Portfolio &bull; University of Limerick (2026)</span>
+    <button type="button" class="print-btn" onclick="window.print()">Print / Save Full Portfolio as PDF</button>
+  </div>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+
+    <!-- ========================================================================
+         TAB 1: ABOUT ME (20%)
+         ======================================================================== -->
+    <section id="tab-about" class="tab-panel active" role="tabpanel">
+      <div class="section-print-banner">1. About Me (Homepage — 20%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">About Me</div>
+        <div class="liang-card-body">
+          <p>
+            I am <strong>Tomson Elibariki Julius</strong>, a first-year undergraduate student at the <strong>University of Limerick</strong> pursuing a BSc/MSc in <strong>Immersive Software Engineering [LM173]</strong>. Prior to joining UL, I completed an intensive 10-month AI/ML and Allied Sciences fellowship bootcamp at the Nelson Mandela African Institution of Science and Technology (NM-AIST) in Arusha, Tanzania.
+          </p>
+          <p>
+            I am driven to understand and work at the intersection of hardware and software. I believe that understanding underlying hardware architectures enables us to build faster, safer, and more reliable software, while understanding software requirements allows us to design better hardware systems.
+          </p>
+          <p>
+            Currently, I am comfortable reading and writing programs in <strong>Java</strong>, actively developing my proficiency in <strong>C</strong> and <strong>Python</strong>, and collaborating on team codebases using <strong>Git</strong> and <strong>GitHub</strong>. My primary career interests lie in low-level systems engineering, hardware-software integration, and network infrastructure.
+          </p>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Key Skills &amp; Technical Focus Areas</div>
+        <div class="liang-card-body">
+          <table class="meta-table">
+            <tr>
+              <td class="meta-label">Programming Languages</td>
+              <td>Java (OOP, Concurrency, Multithreading), C (learning memory &amp; systems), Python (learning), </td>
+            </tr>
+            <tr>
+              <td class="meta-label">Tools &amp; DevOps</td>
+              <td>Git, GitHub, Linux Terminal / Bash, Docker Images, CI/CD Workflows, </td>
+            </tr>
+            <tr>
+              <td class="meta-label">Career Interests</td>
+              <td>Low-Level Systems Engineering, Hardware-Software Integration, Embedded &amp; Perception Systems, Network Infrastructure</td>
+            </tr>
+            <tr>
+              <td class="meta-label">Core Strengths</td>
+              <td>First-principles debugging, structured problem solving, collaborative team sprints, clear documentation, cross-cultural adaptability</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Professional Profiles, CV &amp; Contact</div>
+        <div class="liang-card-body">
+          <ul>
+            <li><strong>LinkedIn Profile:</strong> <a href="https://www.linkedin.com/in/tomson-ise/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/in/tomson-ise/</a></li>
+            <li><strong>GitHub Repositories:</strong> <a href="https://github.com/tomson-gthb/" target="_blank" rel="noopener noreferrer">https://github.com/tomson-gthb/</a></li>
+            <li><strong>Curriculum Vitae:</strong> <a href="Tomson_Elibariki_Julius_CV.pdf" target="_blank" rel="noopener noreferrer">Download / View Technical CV (PDF)</a></li>
+            <li><strong>Email Contact:</strong> <a href="mailto:tomsonjulius2025@gmail.com">tomsonjulius2025@gmail.com</a></li>
+            <li><strong>Location:</strong> Castletroy, Limerick, Ireland</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 2: LEARN MORE — VALUES & IDENTITY (10%)
+         ======================================================================== -->
+    <section id="tab-values" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">2. Learn More: Values &amp; Identity (10%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Overview: My Core Professional Values</div>
+        <div class="liang-card-body">
+          <p>
+            To understand how I approach engineering and collaboration, it helps to look at the three core values that guide my work: <strong>Sharing</strong>, <strong>Adaptability</strong>, and <strong>Learning Deeply to Understand the "Why."</strong>
+          </p>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Value 1: Sharing</div>
+        <div class="liang-card-body">
+          <p>
+            The modern technology landscape exists because pioneers like Vint Cerf, Bob Kahn, and Tim Berners-Lee shared foundational internet and web protocols openly rather than locking them behind proprietary barriers. Within ISE, my lecturers have reinforced this principle from two angles: Rob emphasizes that if I do not share what I know with peers or juniors, I limit my own growth; similarly, Chris highlights how open-source software thrives because we build upon the shoulders of others.
+          </p>
+          <p>
+            In teamwork, this value pushes me to document my code clearly, explain concepts to classmates during labs, and contribute openly on GitHub—habits directly aligned with building reliable, collaborative software engineering teams.
+          </p>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Value 2: Adaptability</div>
+        <div class="liang-card-body">
+          <p>
+            Adaptability is essential both in life and in software engineering. First, tools and languages evolve rapidly, requiring me to stay comfortable picking up new technologies like C and Python alongside Java.
+          </p>
+          <p>
+            Second, because technology intersects with every sector—from healthcare to physics—a software engineer must be ready to enter unfamiliar domains and transfer core engineering principles to new problems. Working within diverse, multicultural teams across Tanzania and Ireland has taught me to adapt my communication style and workflow to different perspectives, preparing me to integrate quickly into any residency host team.
+          </p>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Value 3: Learning Deeply to Know the "Why"</div>
+        <div class="liang-card-body">
+          <p>
+            Sometimes it can look like I am overcomplicating simple tasks—for example, compiling a Java or C program manually in the terminal and executing the binary rather than simply clicking the "Run" button in an IDE. I do this not to make things harder, but to understand how a program actually moves step by step from source code to execution.
+          </p>
+          <p>
+            Refusing to treat tools as black boxes makes me a stronger debugger on group projects and directly supports my long-term goal of working in low-level systems engineering and hardware-software integration.
+          </p>
+
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 3: WHAT I LEARNED FROM OTHERS (20%)
+         ======================================================================== -->
+    <section id="tab-others" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">3. What I Learned from Others (20%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">1. Daring to Try, Build, and Make Mistakes (John Hill – Whop &amp; Tines Visit)</div>
+        <div class="liang-card-body">
+          <p>
+            During a guest session with John Hill, an evangelist for the Whop platform, he demonstrated how everyday builders can identify a real problem, articulate a solution clearly to AI-assisted tools, and launch a functional, income-generating web platform within hours. A similar entrepreneurial mindset stood out during our visit from Tines.
+          </p>
+          <p>
+            Before these talks, I assumed launching a real product required years of industry experience and massive teams; hearing how rapidly modern builders iterate challenged my thinking. It showed me that being a first-year student does not limit my ability to ship real solutions, provided I cultivate a problem-solving mindset and am willing to experiment and learn from early mistakes.
+          </p>
+
+          <figure class="evidence-figure">
+            <a class="evidence-img-link" href="JohnHillWhopPhoto.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+              <img
+                src="JohnHillWhopPhoto.png"
+                alt="Guest session with John Hill (Whop) on daring to build and launch products rapidly"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <div class="missing-img-fallback">
+                <strong>Image File Missing:</strong> Place <code>JohnHillWhopPhoto.jpg</code> in your portfolio folder to display this photo.
+              </div>
+            </a>
+            <figcaption>
+               Guest session with John Hill (Whop) on daring to build and launch products rapidly (<a href="JohnHillWhopPhoto.png" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">2. Taking Pride in Craftsmanship, No Matter the Scale (3rd-Year ISE Residency Panel)</div>
+        <div class="liang-card-body">
+          <p>
+            Hearing third-year ISE students share their residency experiences offered a grounded perspective on professional software engineering. One student shared that during her placement, her task was building a single button. Rather than dismissing it as minor, she poured creativity into refining its design and felt genuine pride seeing her work go live in production.
+          </p>
+          <p>
+            This surprised me at first, as I expected interns to only value large features, but it reshaped how I view engineering ownership. Whether I am completing a first-year lab, a side project, or a single production component on residency, giving full care to the task at hand is what defines true professionalism.
+          </p>
+
+          <figure class="evidence-figure">
+            <a class="evidence-img-link" href="ButtonLadyThirdYear.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+              <img
+                src="ButtonLadyThirdYear.jpg"
+                alt="Third-year ISE students sharing residency experiences during ISE Insights"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <div class="missing-img-fallback">
+                <strong>Image File Missing:</strong> Place <code>ButtonLadyThirdYear.jpg</code> in your portfolio folder to display this photo.
+              </div>
+            </a>
+            <figcaption>
+               Third-year ISE students sharing residency experiences during ISE Insights at the University of Limerick (<a href="ButtonLadyThirdYear.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">3. Responsible AI Use and Human Judgment (Industry Engineering Panel)</div>
+        <div class="liang-card-body">
+          <p>
+            At a university panel on artificial intelligence in the workplace, practicing software engineers shared how their companies actively encourage using AI in production workflows—provided all generated code passes strict verification, testing, and review checks.
+          </p>
+          <p>
+            What stood out most was their perspective on domain learning: engineers transitioning into specialized fields like chip manufacturing or finance used AI to rapidly brush up on unfamiliar physics or financial concepts, while emphasizing that architectural and design decisions still depend on humans who understand business logic. This confirmed that AI is here to stay, motivating me to become fluent with AI developer tools while sharpening my core systems fundamentals so I can critically audit every output.
+          </p>
+
+          <figure class="evidence-figure">
+            <a class="evidence-img-link" href="AIExperts.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+              <img
+                src="AIExperts.jpg"
+                alt="CSIS Hackathon 2026 AI at work industry panel"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <div class="missing-img-fallback">
+                <strong>Image File Missing:</strong> Place <code>AIExperts.jpg</code> in your portfolio folder to display this photo.
+              </div>
+            </a>
+            <figcaption>
+               CSIS Hackathon 2026 &ldquo;AI at work&rdquo; industry panel moderated by Prof. Patrick Healy on AI in production, chip manufacturing, finance, and human engineering judgment (<a href="AIExperts.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">4. Learning Through Diverse Perspectives (My ISE Cohort)</div>
+        <div class="liang-card-body">
+          <p>
+            Finally, some of my richest learning has come from working alongside my ISE classmates. Collaborating on nominated class exercises, the Linux file system project, a Tines product-building challenge, and team-building activities like the pasta tower challenge and cohort karaoke nights has exposed me to completely different ways of approaching the same problem.
+          </p>
+          <p>
+            Learning to listen actively, divide responsibilities fairly, and celebrate shared wins has taught me that great engineering is fundamentally a team sport.
+          </p>
+
+          <div class="evidence-grid-2x2">
+            <figure class="evidence-figure">
+              <a class="evidence-img-link" href="spaghetiTower.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+                <img
+                  src="spaghetiTower.jpg"
+                  alt="ISE cohort team-building: Spaghetti and Marshmallow Tower Challenge"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Image File Missing:</strong> Place <code>spaghetiTower.jpg</code> in your portfolio folder to display this photo.
+                </div>
+              </a>
+              <figcaption>
+                 ISE cohort team-building: Spaghetti &amp; Marshmallow Tower Challenge (<a href="spaghetiTower.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="evidence-figure">
+              <a class="evidence-img-link" href="myIseclassilearnalotfromthem.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+                <img
+                  src="myIseclassilearnalotfromthem.jpg"
+                  alt="Learning alongside my first-year ISE cohort at the University of Limerick"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Image File Missing:</strong> Place <code>myIseclassilearnalotfromthem.jpg</code> in your portfolio folder to display this photo.
+                </div>
+              </a>
+              <figcaption>
+                 Learning alongside my first-year ISE cohort at the University of Limerick (<a href="myIseclassilearnalotfromthem.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 4: PROFESSIONAL & INDUSTRY ENGAGEMENT (10%)
+         ======================================================================== -->
+    <section id="tab-industry" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">4. Professional &amp; Industry Engagement (10%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Hands-On Industry Engagement &amp; Residency Partner Alignment</div>
+        <div class="liang-card-body">
+          <p>
+            Throughout this semester, engaging directly with industry engineers and residency partners—including representatives from <strong>Tines</strong>, <strong>Stripe</strong>, <strong>Qualcomm</strong>, and <strong>Whop</strong>—has bridged the gap between university coursework and real-world software engineering. Before these sessions, I expected industry interactions to focus mainly on high-level company overviews, so getting hands-on experience building with Tines’ platform was an exciting surprise.
+          </p>
+          <p>
+            Tines builds workflow automation, AI agents, and internal applications, and what stood out most was their internal culture of <strong>"Tines using Tines"</strong>—relying heavily on their own product to run daily operations. Working alongside my group, we applied their tools to solve a practical student problem: building a site to help a busy student treasurer collect Christmas party fees and automatically generate event tickets. Seeing how rapidly an automation workflow can eliminate repetitive manual tasks changed how I think about internal engineering tools and product ownership.
+          </p>
+          <p>
+            Exploring ISE’s wider network of residency partners—spanning global multinationals, mid-sized firms, and specialized startups—also helped clarify my direction for upcoming networking events such as Career Connect. Because my core passion sits at the intersection of hardware and software, I am intentionally targeting hardware- and systems-focused partners such as <strong>OpenChip</strong> and <strong>Provizio</strong>. Going forward, my next concrete steps are researching their technical stacks in detail, refining my C and systems projects, and preparing targeted technical questions before speaking with their engineers.
+          </p>
+
+          <div class="evidence-grid-2x2">
+            <figure class="evidence-figure">
+              <a class="evidence-img-link" href="tinesVisitTalkExperts.jpeg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+                <img
+                  src="tinesVisitTalkExperts.jpeg"
+                  alt="Tines engineers visiting ISE to share workflow automation practices"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Image File Missing:</strong> Place <code>tinesVisitTalkExperts.jpeg</code> in your portfolio folder to display this photo.
+                </div>
+              </a>
+              <figcaption>
+                 Tines engineers visiting ISE to share workflow automation practices (<a href="tinesVisitTalkExperts.jpeg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+
+            <figure class="evidence-figure">
+              <a class="evidence-img-link" href="MyTinesHackatonGroup.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+                <img
+                  src="MyTinesHackatonGroup.jpg"
+                  alt="Building our student treasurer fee and ticketing workflow during the Tines sprint"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Image File Missing:</strong> Place <code>MyTinesHackatonGroup.jpg</code> in your portfolio folder to display this photo.
+                </div>
+              </a>
+              <figcaption>
+                 Building our student treasurer fee &amp; ticketing workflow during the Tines sprint (<a href="MyTinesHackatonGroup.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 5: BEYOND THE CLASSROOM (15%)
+         ======================================================================== -->
+    <section id="tab-beyond" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">5. Beyond the Classroom (15%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Active Citizenship, Peer Mentoring &amp; Community Wellbeing</div>
+        <div class="liang-card-body">
+          <p>
+            Life and growth extend far beyond lecture halls, and engaging with family, friends, and the wider community is just as important to me as academic study. Outside the classroom, my active citizenship and personal development center on three commitments: <strong>community charity</strong>, <strong>peer mentoring and cross-disciplinary learning</strong>, and <strong>sports and wellbeing</strong>.
+          </p>
+
+          <div class="sub-bar">1. Community Charity and Empathy</div>
+          <p>
+            During my boarding school years in Kibaha, I learned the importance of stepping outside my own perspective to ask whether others share the same opportunities—and responding through practical generosity, whether by donating food and clothes or simply offering warm company. Through our student initiatives, we regularly visited neighboring orphanages in Kibaha and spent the day playing football with the children—a bond so genuine that the younger kids affectionately called us &ldquo;father&rdquo; when we left. I carried that habit into my fellowship at NM-AIST in Arusha, visiting a local orphanage to share alms and time with the children. Guided by Mother Teresa’s reminder that <em>&ldquo;if you can’t feed 100 people, then just feed one,&rdquo;</em> these visits taught me humility, empathy, and the lasting impact of simply showing up for others.
+          </p>
+
+          <figure class="evidence-figure">
+            <a class="evidence-img-link" href="NmaistOrphanage.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+              <img
+                src="NmaistOrphanage.jpg"
+                alt="Community outreach visit with NM-AIST fellows at a local orphanage in Arusha, Tanzania"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <div class="missing-img-fallback">
+                <strong>Image File Missing:</strong> Place <code>NmaistOrphanage.jpg</code> in your portfolio folder to display this photo.
+              </div>
+            </a>
+            <figcaption>
+               Community outreach visit with NM-AIST fellows at a local orphanage in Arusha, Tanzania (<a href="NmaistOrphanage.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+            </figcaption>
+          </figure>
+
+          <div class="sub-bar">2. Peer Mentoring and Cross-Disciplinary Technical Discussions</div>
+          <p>
+            After classes at UL, I regularly meet with friends studying Computer Science and AI/ML to compare notes and help each other through coursework. For example, when a friend needed to collaborate on a group project, I walked him through Git and GitHub workflows I had mastered in my ISE DevOps module so his team could collaborate smoothly. In return, my AI/ML peers helped me master CSV data export when I was building my hardware inspector assignment. These informal mentoring sessions reinforce my own technical clarity while building a supportive peer network.
+          </p>
+
+          <div class="sub-bar">3. Sports, Wellbeing, and Team Bonds</div>
+          <p>
+            Finally, I dedicate up to an hour after classes to playing football and jogging with peers. Beyond maintaining physical health and relieving academic fatigue, sport has been one of the most natural ways to build trust, friendships, and teamwork across different backgrounds.
+          </p>
+
+          <figure class="evidence-figure">
+            <a class="evidence-img-link" href="sports1.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size image in a new tab">
+              <img
+                src="sports1.jpg"
+                alt="Post-class football session at the University of Limerick pitches"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              >
+              <div class="missing-img-fallback">
+                <strong>Image File Missing:</strong> Place <code>sports1.jpg</code> in your portfolio folder to display this photo.
+              </div>
+            </a>
+            <figcaption>
+               Post-class football session at the University of Limerick pitches, building team bonds and maintaining physical wellbeing (<a href="sports1.jpg" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 6: HOW I DEVELOPED THIS YEAR (15%)
+         ======================================================================== -->
+    <section id="tab-development" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">6. How I Developed This Year (15%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Technical, Academic &amp; Professional Growth</div>
+        <div class="liang-card-body">
+          <div class="sub-bar">Programming Foundations &amp; Security (MOOC.fi &amp; Google Cybersecurity)</div>
+          <p>
+            This year marks my first full year in technology, and it has been a defining period of rapid technical and professional growth. Before entering university, I built my programming foundation by completing Parts 1–7 (Java I) of the University of Helsinki’s <strong>MOOC.fi Java Programming</strong> course and progressing to Part 14 (the final stage of Java II). That preparation allowed me to enter my first-year Immersive Software Engineering modules with confidence and immediately engage with advanced concepts such as concurrency, multithreading, and recursion. Alongside programming, I completed the 9-course <strong>Google Cybersecurity Professional Certificate</strong> on Coursera, strengthening my understanding of system security, threat models, and defensive engineering.
+          </p>
+
+          <div class="sub-bar">Software Engineering Lifecycle &amp; Computer Organization (ISE Modules)</div>
+          <p>
+            Within ISE, my engineering practices matured significantly through our <strong>DevOps</strong> module, where I moved from writing isolated scripts to managing full software development lifecycles using Git, GitHub, Docker container images, and CI/CD workflows. Simultaneously, my <strong>Computer Organization</strong> module sparked a deep passion for how hardware and software meet. Studying bottom-up—from logic gates, latches, memory, and registers to caches, assembly languages (ARM and x86), and RISC-V architecture—showed me that while low-level systems work may not produce flashy visual interfaces, it forms the essential backbone of all computing.
+          </p>
+
+          <div class="sub-bar">Academic Information Literacy &amp; Professional Readiness</div>
+          <p>
+            Beyond technical coursework, completing the <strong>UL Library Skills Programme</strong> and the <strong>Glucksman Library Assignment Toolkit</strong> sharpened my academic research, source evaluation, citation discipline, and structured writing, while CareersLab connected my technical growth to real industry expectations through guest engineers, residency preparation, and mock interviews. Looking ahead, my next developmental step is bridging the gap between coursework theory and production-grade systems programming in C and C++.
+          </p>
+
+          <div class="sub-bar">Verified Evidence &amp; Certifications</div>
+          <div class="evidence-grid-2x2">
+            <!-- Artefact 1: Expandable Technical Projects Card (3 Featured Builds) -->
+            <figure class="evidence-figure">
+              <details class="projects-expand-card">
+                <summary class="projects-expand-summary">
+                  <span>Technical Projects &amp; Repositories (3 Featured Builds)</span>
+                  <span class="projects-expand-indicator" aria-hidden="true"></span>
+                </summary>
+                <div class="projects-expand-body">
+                  <div class="project-item">
+                    <div class="project-item-title">1. Travel Guide</div>
+                    <div class="project-item-links">
+                      <a class="pdf-cert-btn" href="https://dspifp0y0i2sk.cloudfront.net/" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                      <a class="pdf-cert-btn" href="https://github.com/tomson-gthb/cs4421-astro-blog" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                    </div>
+                  </div>
+                  <div class="project-item">
+                    <div class="project-item-title">2. Hardware Inspector</div>
+                    <div class="project-item-links">
+                      <a class="pdf-cert-btn" href="https://github.com/Dshirt11/CompOrgProject1.1/" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                    </div>
+                  </div>
+                  <div class="project-item">
+                    <div class="project-item-title">3. SMS Gateway</div>
+                    <div class="project-item-links">
+                      <a class="pdf-cert-btn" href="https://tanzania-home-bridge.onrender.com/docs/" target="_blank" rel="noopener noreferrer">Live Demo &nearr;</a>
+                      <a class="pdf-cert-btn" href="https://github.com/tomson-gthb/home_bridge/" target="_blank" rel="noopener noreferrer">GitHub Repo &nearr;</a>
+                    </div>
+                  </div>
+                </div>
+              </details>
+              <figcaption>
+                <strong>Technical Projects &amp; Repositories:</strong> Click to expand live demos and GitHub repositories for Travel Guide, Hardware Inspector, and SMS.
+              </figcaption>
+            </figure>
+
+            <!-- Artefact 2: Library Assignment Toolkit Quiz -->
+            <figure class="evidence-figure">
+              <a class="evidence-img-link" href="Library-assignment-toolkit-quiz.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size screenshot in a new tab">
+                <img
+                  src="Library-assignment-toolkit-quiz.png"
+                  alt="Library Assignment Toolkit Quiz 27/28 (96.43%)"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Image File Missing:</strong> Place <code>Library-assignment-toolkit-quiz.png</code> in your portfolio folder to display this screenshot.
+                </div>
+              </a>
+              <figcaption>
+                <strong>Library Assignment Toolkit Quiz:</strong> 27/28 (96.43%) overall grade (<a href="Library-assignment-toolkit-quiz.png" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+
+            <!-- Artefact 3: University of Helsinki MOOC.fi Java Certificate -->
+            <figure class="evidence-figure">
+              <div>
+                <a class="evidence-img-link" href="JavaMoocFi.jpg" target="_blank" rel="noopener noreferrer" title="Click to open full-size certificate image in a new tab">
+                  <img
+                    src="JavaMoocFi.jpg"
+                    alt="University of Helsinki MOOC.fi Certificate: Java Programming I"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                  >
+                  <div class="missing-img-fallback">
+                    <strong>Image File Missing:</strong> Place <code>JavaMoocFi.jpg</code> in your portfolio folder to display this certificate.
+                  </div>
+                </a>
+                <div style="margin-top: 8px;">
+                  <a class="pdf-cert-btn" href="https://certificates.mooc.fi/validate/2year4p694r" target="_blank" rel="noopener noreferrer">
+                    Verify Certificate (New Window) &nearr;
+                  </a>
+                  <a class="pdf-cert-btn" href="JavaMoocFi.jpg" target="_blank" rel="noopener noreferrer">
+                    Open Full Image &nearr;
+                  </a>
+                </div>
+              </div>
+              <figcaption>
+                <strong>University of Helsinki MOOC.fi Certificate:</strong> Java Programming I (5 ECTS) &mdash; ID <code>2year4p694r</code>.
+              </figcaption>
+            </figure>
+
+            <!-- Artefact 4: Google Cybersecurity Professional Certificate Verification Card -->
+            <figure class="evidence-figure">
+              <div class="pdf-cert-tile">
+                <span class="pdf-cert-badge">Verified Certificate</span>
+                <div class="pdf-cert-title">Google Cybersecurity Professional Certificate</div>
+                <div class="pdf-cert-meta">
+                  <strong>9 Courses</strong> &bull; Coursera (Mar 23, 2026)<br>
+                  Awarded to: <strong>Tomson Julius</strong><br>
+                  Credential ID: <strong>PQGG0QZ2VVRB</strong>
+                </div>
+                <div>
+                  <a class="pdf-cert-btn" href="https://coursera.org/verify/professional-cert/PQGG0QZ2VVRB" target="_blank" rel="noopener noreferrer">
+                    Verify Certificate (New Window) &nearr;
+                  </a>
+                  <a class="pdf-cert-btn" href="cousera-cybersecurity.pdf" target="_blank" rel="noopener noreferrer">
+                    Open PDF &nearr;
+                  </a>
+                </div>
+              </div>
+              <figcaption>
+                <strong>Google Cybersecurity Professional Certificate (9 Courses — Coursera, Mar 23, 2026):</strong> Credential ID <code>PQGG0QZ2VVRB</code>.
+              </figcaption>
+            </figure>
+
+            <!-- Artefact 5: Mandatory UL Library Skills Programme Proof -->
+            <figure class="evidence-figure" style="grid-column: 1 / -1;">
+              <a class="evidence-img-link" href="UL-Library-Skills-Programme.png" target="_blank" rel="noopener noreferrer" title="Click to open full-size screenshot in a new tab">
+                <img
+                  src="UL-Library-Skills-Programme.png"
+                  alt="UL Library Skills Programme 100% completion screenshot"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                >
+                <div class="missing-img-fallback">
+                  <strong>Mandatory Proof Slot:</strong> Save your UL Library Skills Programme 100% completion screenshot as <code>UL-Library-Skills-Programme.png</code> in your portfolio folder so it renders here.
+                </div>
+              </a>
+              <figcaption>
+                <strong>UL Library Skills Programme :</strong> Completed 100% on Brightspace/UL Library (<a href="UL-Library-Skills-Programme.png" target="_blank" rel="noopener noreferrer">Open full image &nearr;</a>).
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         TAB 7: WHERE AM I GOING NEXT? (10%) + READING LIST + DECLARATIONS
+         ======================================================================== -->
+    <section id="tab-next" class="tab-panel" role="tabpanel">
+      <div class="section-print-banner">7. Where Am I Going Next? (10%)</div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Professional Identity &amp; 12-Month Development Plan</div>
+        <div class="liang-card-body">
+          <p>
+            Over the course of CareersLab, my professional identity has shifted from viewing myself simply as a student learning to code to seeing myself as an emerging systems engineer preparing to contribute on real industry residencies. I want future residency partners—particularly in systems, embedded, or perception-focused engineering—to recognize me as someone who understands software from the hardware layer up, writes safe and verifiable code, and takes ownership of complex problems. While my Java fundamentals and Linux curiosity are solid starting points, I still need deeper hands-on mastery in manual memory management, modern C++, and hardware-level simulation before my first residency.
+          </p>
+          <p>To bridge that gap over the next <strong>12 months</strong>, I have set four measurable technical goals:</p>
+          <ol>
+            <li>
+              <strong>Master C Memory, Linux Internals, and Debugging (Target: Q2 2027):</strong> Complete Chapters 1–10 and accompanying labs of <em>Operating Systems: Three Easy Pieces (OSTEP)</em> with <strong>zero Valgrind memory errors</strong>, building deep intuition for processes, virtual memory, and system calls.
+            </li>
+            <li>
+              <strong>Transition to Modern C++ and Concurrency (Target: Q3 2027):</strong> Complete Chapters 1–20 of <em>LearnCpp.com</em> to translate my Java OOP and multithreading background into high-performance C++, culminating in building a lock-free <code>std::atomic</code> ring buffer.
+            </li>
+            <li>
+              <strong>Deepen RISC-V and Computer Architecture Knowledge (Target: Q3 2027):</strong> Complete UC Berkeley’s CS61C RISC-V and cache labs and build a verified <strong>RV32I instruction-set emulator in C</strong>.
+            </li>
+            <li>
+              <strong>Build Real-Time Sensor Processing Skills (Target: Q4 2027):</strong> Complete 30 Open3D point-cloud tutorials and develop a <strong>multithreaded C++ point-cloud tracker</strong> to apply concurrency and low-level optimization to real-time spatial data.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Annotated Reading &amp; Resource List</div>
+        <div class="liang-card-body">
+          <ol>
+            <li><strong><em>Operating Systems: Three Easy Pieces (OSTEP)</em> — Remzi &amp; Andrea Arpaci-Dusseau:</strong> Core textbook and lab suite for understanding virtualization, concurrency, memory management, and persistence at the OS level.</li>
+            <li><strong><em>LearnCpp.com</em>:</strong> Structured, modern reference for mastering C++ memory semantics, RAII, templates, and multithreading.</li>
+            <li><strong>UC Berkeley CS61C (<em>Great Ideas in Computer Architecture</em>):</strong> Open course lectures and labs covering RISC-V assembly, processor pipelining, and cache hierarchies.</li>
+            <li><strong>Open3D Documentation &amp; Tutorials:</strong> Practical C++ and Python library guide for 3D point-cloud processing and real-time spatial perception pipelines.</li>
+            <li><strong><em>Computer Systems: A Programmer's Perspective (CS:APP)</em> — Randal E. Bryant &amp; David R. O'Hallaron:</strong> Essential bridge connecting high-level C code to assembly execution and hardware performance.</li>
+            <li><strong><em>The Pragmatic Programmer</em> — Andrew Hunt &amp; David Thomas:</strong> Foundational guide on software craftsmanship, debugging discipline, and long-term engineering habits.</li>
+            <li><strong>Valgrind &amp; GDB Official Documentation:</strong> Reference manuals for profiling memory leaks, race conditions, and runtime execution in C and C++.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="liang-card">
+        <div class="liang-card-header">Academic Declarations (ISE 2026)</div>
+        <div class="liang-card-body declaration-text">
+          <div class="sub-bar">Plagiarism Declaration — ISE 2026</div>
+          <p>
+            I declare that this material, which we now submit for assessment, is entirely my own work and has not been taken from the work of others, save and to the extent that such work has been cited and acknowledged within the text. I understand that plagiarism, collusion, and copying are grave and serious offences in the university and accept the penalties that would be imposed should I engage in plagiarism, collusion or copying. I understand that any use of AI or AI-assisted tools must be declared fully. I have read and understood the Assignment Regulations set out in the module documentation. This assignment, or any part of it, has not been previously submitted by me or any other person for assessment on this or any other course of study.
+          </p>
+          <p class="signature-line">Signed: Tomson Elibariki Julius &nbsp;&nbsp;|&nbsp;&nbsp; Date:12th December 2026</p>
+
+          <div class="sub-bar">Declaration of Generative AI and AI-Assisted Technologies</div>
+          <p>
+            In preparing this Professional Development Portfolio, generative AI assistance (Google Gemini) was used strictly as an editorial and web-structuring aid—specifically to proofread grammar, organize my original handwritten reflections into the required portfolio word-count structure, and generate clean HTML/CSS/js layout code for my GitHub Pages site. All underlying experiences, reflections, technical goals, and examples are authentically my own, and all prompts and responses have been saved in accordance with ISE module guidelines.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    Tomson Elibariki Julius &bull; BSc/MSc in Immersive Software Engineering [LM173], University of Limerick &bull; Hosted on GitHub Pages
+  </footer>
+
+  <!-- Lightweight Tab Switching Script (Zero Dependencies) -->
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll('.tab-btn');
+      const tabPanels = document.querySelectorAll('.tab-panel');
+
+      function activateTab(tabKey) {
+        tabButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute('data-tab') === tabKey;
+          btn.classList.toggle('active', isMatch);
+          btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        tabPanels.forEach((panel) => {
+          const isMatch = panel.id === 'tab-' + tabKey;
+          panel.classList.toggle('active', isMatch);
+        });
+      }
+
+      tabButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-tab');
+          activateTab(target);
+          if (history.replaceState) {
+            history.replaceState(null, '', '#' + target);
+          }
+        });
+      });
+
+      // Support direct URL hash navigation (e.g., index.html#development)
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && document.getElementById('tab-' + initialHash)) {
+        activateTab(initialHash);
+      }
+
+      // Automatically expand collapsible project cards when printing to PDF
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.projects-expand-card').forEach((el) => {
+          el.setAttribute('open', '');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
